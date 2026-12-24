@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Thasneem M — Electronics and Communication Engineering student exploring VLSI, embedded systems and digital design." />
+  <title>Thasneem M | ECE Portfolio</title>
+  <style>
+    :root {
+      --navy: #142b4a;
+      --blue: #2864b4;
+      --blue2: #eaf2ff;
+      --ink: #263449;
+      --muted: #64748b;
+      --line: #e5eaf1;
+      --paper: #ffffff;
+      --soft: #f7f9fc;
+      --shadow: 0 14px 40px rgba(20, 43, 74, .08);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(229,234,241,.9);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: .04em; color: var(--navy); font-size: 1.1rem; }
+    .brand span { color: var(--blue); }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: .9rem; color: #53647a; }
+    .nav-links a:hover { color: var(--blue); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: white; border-radius: 10px; padding: 8px 12px; color: var(--navy); font-size: 1rem; }
+    .hero { padding: 92px 0 76px; background: radial-gradient(circle at 82% 18%, #eaf2ff 0, transparent 28%), linear-gradient(180deg,#fbfdff 0%,#fff 100%); }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 50px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 7px 13px; border-radius: 99px; background: var(--blue2); color: var(--blue); font-size: .82rem; font-weight: 700; }
+    .eyebrow:before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3982df; }
+    h1 { margin: 20px 0 12px; font-size: clamp(2.6rem, 6vw, 4.7rem); line-height: 1.06; letter-spacing: -.055em; color: var(--navy); }
+    h1 span { color: var(--blue); }
+    .hero p { max-width: 650px; color: var(--muted); font-size: 1.08rem; margin: 18px 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 12px; font-weight: 700; font-size: .92rem; transition: .2s ease; border: 1px solid transparent; }
+    .btn-primary { color: white; background: var(--blue); box-shadow: 0 8px 18px rgba(40,100,180,.2); }
+    .btn-primary:hover { background: #1e5298; transform: translateY(-2px); }
+    .btn-outline { color: var(--navy); border-color: #d8e1ed; background: white; }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+    .profile-card { background: white; border: 1px solid var(--line); border-radius: 28px; padding: 28px; box-shadow: var(--shadow); transform: rotate(1deg); }
+    .profile-art { min-height: 245px; border-radius: 20px; display: grid; place-items: center; background: linear-gradient(145deg,#eaf2ff,#f7faff); color: var(--blue); position: relative; overflow: hidden; }
+    .profile-art:before, .profile-art:after { content: ""; position: absolute; border: 1px solid rgba(40,100,180,.16); border-radius: 50%; }
+    .profile-art:before { width: 230px; height: 230px; }
+    .profile-art:after { width: 165px; height: 165px; }
+    .initials { width: 112px; height: 112px; display: grid; place-items: center; border-radius: 30px; background: white; box-shadow: 0 12px 28px rgba(40,100,180,.15); font-size: 2.2rem; font-weight: 850; color: var(--navy); z-index: 1; }
+    .profile-caption { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-top: 18px; }
+    .profile-caption strong { color: var(--navy); }
+    .profile-caption small { color: var(--muted); }
+    .section { padding: 78px 0; }
+    .section.soft { background: var(--soft); }
+    .section-head { max-width: 680px; margin-bottom: 34px; }
+    .kicker { color: var(--blue); font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .13em; }
+    h2 { color: var(--navy); font-size: clamp(1.9rem,4vw,2.6rem); line-height: 1.15; letter-spacing: -.035em; margin: 9px 0 12px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 25px; box-shadow: 0 5px 20px rgba(20,43,74,.035); }
+    .card h3 { margin: 0 0 10px; color: var(--navy); font-size: 1.12rem; }
+    .card p { color: var(--muted); margin: 0; }
+    .stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+    .stat { padding: 18px; background: var(--blue2); border-radius: 16px; }
+    .stat strong { display: block; color: var(--navy); font-size: 1.65rem; line-height: 1.2; }
+    .stat span { color: #58708e; font-size: .82rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .skill-card { padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: white; }
+    .skill-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: var(--blue2); color: var(--blue); font-weight: 850; margin-bottom: 15px; }
+    .skill-card h3 { color: var(--navy); font-size: 1rem; margin: 0 0 8px; }
+    .skill-card p { color: var(--muted); font-size: .9rem; margin: 0; }
+    .project-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .project-card { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: white; }
+    .project-top { min-height: 132px; padding: 22px; background: linear-gradient(135deg,#eaf2ff,#f7faff); display: flex; align-items: end; justify-content: space-between; }
+    .project-number { font-size: 2.6rem; line-height: 1; color: rgba(40,100,180,.25); font-weight: 900; }
+    .project-label { color: var(--blue); font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .project-body { padding: 23px; }
+    .project-body h3 { color: var(--navy); margin: 0 0 9px; font-size: 1.15rem; }
+    .project-body p { color: var(--muted); margin: 0 0 15px; font-size: .93rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag { background: #f1f5fa; color: #52657d; padding: 5px 9px; border-radius: 99px; font-size: .75rem; font-weight: 650; }
+    .timeline { border-left: 2px solid #d9e7f8; margin-left: 8px; padding-left: 25px; display: grid; gap: 24px; }
+    .timeline-item { position: relative; }
+    .timeline-item:before { content: ""; position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); left: -32px; top: 6px; box-shadow: 0 0 0 5px #eaf2ff; }
+    .timeline-item h3 { color: var(--navy); margin: 0 0 4px; font-size: 1.05rem; }
+    .timeline-item .meta { color: var(--blue); font-size: .83rem; font-weight: 700; margin-bottom: 7px; }
+    .timeline-item p { color: var(--muted); margin: 0; }
+    .contact-box { background: var(--navy); border-radius: 26px; padding: 42px; color: white; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .contact-box h2 { color: white; margin-top: 0; }
+    .contact-box p { color: #c3d0e0; margin: 0; max-width: 570px; }
+    .contact-box .btn { background: white; color: var(--navy); white-space: nowrap; }
+    footer { padding: 28px 0; color: var(--muted); font-size: .85rem; }
+    footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .note { font-size: .82rem; color: #7b8798; }
+    @media (max-width: 800px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .profile-card { max-width: 420px; transform: none; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 22px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: block; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 30px, 1100px); }
+      .hero { padding: 62px 0 55px; }
+      .section { padding: 58px 0; }
+      .skills-grid, .project-grid { grid-template-columns: 1fr; }
+      .contact-box { padding: 28px; flex-direction: column; align-items: flex-start; }
+      .stats { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="brand" href="#home">THASNEEM<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+        <a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Electronics & Communication Engineering</div>
+          <h1>Hello, I'm <span>Thasneem.</span></h1>
+          <p>I'm an Electronics and Communication Engineering student interested in VLSI design, embedded systems and digital electronics. I enjoy learning how hardware and intelligent systems work together to solve real-world problems.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">Explore my projects ↗</a>
+            <a class="btn btn-outline" href="#contact">Get in touch</a>
+          </div>
+          <p class="note" style="margin-top:18px">Open to learning opportunities, technical projects and internships.</p>
+        </div>
+        <div class="profile-card">
+          <div class="profile-art"><div class="initials">TM</div></div>
+          <div class="profile-caption">
+            <div><strong>ECE Student</strong><br><small>VLSI · Embedded · Digital Design</small></div>
+            <span aria-hidden="true" style="font-size:1.5rem">⌁</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head"><div class="kicker">A little about me</div><h2>Curious about circuits. Driven by learning.</h2><p>A quick introduction to my academic journey and engineering interests.</p></div>
+        <div class="about-grid">
+          <div class="card">
+            <h3>About me</h3>
+            <p>I am pursuing a Bachelor of Technology in Electronics and Communication Engineering at B.S. Abdur Rahman Crescent Institute of Science and Technology. My academic interests include digital system design, VLSI, embedded systems and communication technologies. I am building my technical foundation through coursework, hands-on projects and internship exposure.</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>8.3/10</strong><span>Current CGPA</span></div>
+            <div class="stat"><strong>2028</strong><span>Expected graduation</span></div>
+            <div class="stat"><strong>ECE</strong><span>Degree programme</span></div>
+            <div class="stat"><strong>15 days</strong><span>VLSI internship</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="skills">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Technical toolkit</div><h2>Skills & areas of interest</h2><p>A growing set of engineering skills. Add or update items as you gain more experience.</p></div>
+        <div class="skills-grid">
+          <div class="skill-card"><div class="skill-icon">V</div><h3>HDL & Digital Design</h3><p>VHDL, digital logic, simulation and FPGA design concepts.</p></div>
+          <div class="skill-card"><div class="skill-icon">µ</div><h3>Embedded Systems</h3><p>Microcontrollers, UART communication, sensors and interfacing concepts.</p></div>
+          <div class="skill-card"><div class="skill-icon">IC</div><h3>VLSI Design</h3><p>Introductory VLSI design exposure and semiconductor design concepts.</p></div>
+          <div class="skill-card"><div class="skill-icon">Py</div><h3>Programming</h3><p>Python fundamentals and technical problem-solving.</p></div>
+          <div class="skill-card"><div class="skill-icon">M</div><h3>Engineering Tools</h3><p>MATLAB, Vivado, ModelSim and Cadence (academic exposure).</p></div>
+          <div class="skill-card"><div class="skill-icon">↗</div><h3>Core ECE</h3><p>Digital electronics, communication systems and electronic circuits.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Selected work</div><h2>Projects</h2><p>Academic and hands-on work that reflects my interest in electronics and engineering applications.</p></div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-top"><span class="project-label">Digital design · VHDL</span><span class="project-number">01</span></div>
+            <div class="project-body"><h3>VHDL-Based FIR Filter for ECG Signal Denoising</h3><p>Designed a simulation-focused fixed-point FIR filter using VHDL to process ECG samples. The design uses a 17-tap filter structure with signed 16-bit input and output signals.</p><div class="tags"><span class="tag">VHDL</span><span class="tag">FIR Filter</span><span class="tag">ECG</span><span class="tag">Simulation</span></div></div>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><span class="project-label">Python · Data analysis</span><span class="project-number">02</span></div>
+            <div class="project-body"><h3>Solar Panel Performance Analyzer</h3><p>Developed a Python-based analysis project using voltage, current and irradiance inputs to calculate power and performance metrics, with I–V and P–V visualizations.</p><div class="tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Data Visualization</span></div></div>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><span class="project-label">Hardware · Embedded</span><span class="project-number">03</span></div>
+            <div class="project-body"><h3>Sensor-Based Electronics Prototypes</h3><p>Explored hardware prototyping with Arduino, sensors, displays and basic electronic components as part of learning embedded systems and interfacing.</p><div class="tags"><span class="tag">Arduino</span><span class="tag">Sensors</span><span class="tag">Interfacing</span></div></div>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><span class="project-label">Academic project</span><span class="project-number">04</span></div>
+            <div class="project-body"><h3>Single Sideband (SSB) Communication Study</h3><p>Worked on an academic project exploring the principles and system-level concepts of single-sideband modulation in communication systems.</p><div class="tags"><span class="tag">MATLAB</span><span class="tag">Communication Systems</span><span class="tag">Modulation</span></div></div>
+          </article>
+        </div>
+        <p class="note" style="margin-top:18px">Before publishing, add project dates, your exact contribution, results, screenshots and GitHub links where available.</p>
+      </div>
+    </section>
+
+    <section class="section soft" id="experience">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Practical exposure</div><h2>Internship & experience</h2><p>Learning beyond the classroom through industry exposure.</p></div>
+        <div class="card">
+          <div class="timeline">
+            <div class="timeline-item">
+              <h3>VLSI Design Intern</h3>
+              <div class="meta">15-day internship · Add organisation name and dates</div>
+              <p>Gained introductory exposure to VLSI design and the semiconductor design workflow. Add the specific tools, tasks, concepts and outcomes from your internship here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Academic background</div><h2>Education</h2><p>The foundation behind my engineering journey.</p></div>
+        <div class="card">
+          <div class="timeline">
+            <div class="timeline-item">
+              <h3>Bachelor of Technology – Electronics and Communication Engineering</h3>
+              <div class="meta">B.S. Abdur Rahman Crescent Institute of Science and Technology · 2024–2028</div>
+              <p>Current CGPA: 8.3/10 · Expected graduation: 2028</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div><div class="kicker" style="color:#9fc5ff">Let's connect</div><h2>Have an opportunity or a project in mind?</h2><p>I'm interested in connecting with people working in electronics, VLSI, embedded systems and related engineering fields.</p></div>
+          <a class="btn" href="mailto:YOUR_EMAIL@example.com">Email me ↗</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;color:#607086;font-size:.9rem">
+          <a href="https://www.linkedin.com/in/YOUR-LINKEDIN/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/YOUR-GITHUB" target="_blank" rel="noopener">GitHub ↗</a>
+          <span>Location: Tamil Nadu, India</span>
+        </div>
+        <p class="note" style="margin-top:14px">Replace the sample email and profile links with your real links before sharing this website.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><span>© <span id="year"></span> Thasneem M. All rights reserved.</span><span>Designed with curiosity and a love for engineering.</span></div></footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => navLinks.classList.remove("open")));
+  </script>
+</body>
+</html>
